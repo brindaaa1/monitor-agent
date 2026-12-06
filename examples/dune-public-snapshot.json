@@ -1,0 +1,10 @@
+{
+  "source": "https://dune.com/queries/3954799",
+  "captured_on": "2026-12-06",
+  "rows": [
+    {"id": "2026-03-30", "usd": "1870602082.3623815", "complete": true},
+    {"id": "2026-04-06", "usd": "2259813956.575475", "complete": true},
+    {"id": "2026-04-13", "usd": "1920945940.250689", "complete": true},
+    {"id": "2026-04-20", "usd": "1812613091.0265362", "complete": true}
+  ]
+}

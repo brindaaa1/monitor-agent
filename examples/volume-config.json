@@ -1,0 +1,5 @@
+{
+  "profile": "volume",
+  "threshold_pct": 25,
+  "source": "https://dune.com/data/prediction-markets"
+}

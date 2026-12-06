@@ -1,0 +1,6 @@
+[
+  {"id": "2026-11-09", "complete": true, "usd": 100000000},
+  {"id": "2026-11-16", "complete": true, "usd": 110000000},
+  {"id": "2026-11-23", "complete": true, "usd": 137500000},
+  {"id": "2026-11-30", "complete": false, "usd": 20000000}
+]

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巡检工作台 · Monitor Agent</title>
+  <link rel="stylesheet" href="/style.css?v=connections">
+  <script defer src="/app.js?v=memory"></script>
+</head>
+<body>
+  <aside class="rail">
+    <header class="brand"><span class="mark" aria-hidden="true">∿</span><div>Monitor Agent<small>巡检工作台</small></div></header>
+    <nav aria-label="工作区">
+      <p>数据源</p>
+      <button class="nav-button active" data-profile="volume"><span aria-hidden="true">▥</span> Dune 看板</button>
+      <button class="nav-button" data-profile="risk"><span aria-hidden="true">◈</span> 风险模型</button>
+    </nav>
+    <div class="rail-footer"><i></i> 本地工作区</div>
+  </aside>
+  <main>
+    <header class="page-head">
+      <div>
+        <p class="breadcrumb">工作区 <span>/</span> <span id="crumb">Dune 看板</span></p>
+        <h1 id="title">Prediction Markets</h1>
+        <p class="subtitle" id="subtitle">Polymarket 周成交量与历史巡检</p>
+      </div>
+      <div class="page-actions">
+      <button class="button primary" type="button" id="open-settings">连接设置</button>
+      <a class="button secondary" id="source" href="https://dune.com/data/prediction-markets" target="_blank" rel="noopener noreferrer">打开 Dune 原看板 ↗</a>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="main-column" aria-label="看板与结果">
+        <article class="panel">
+          <div class="panel-head">
+            <div><h2 id="chart-title">周名义成交量</h2><p id="chart-subtitle">Polymarket · USD</p></div>
+            <span class="badge" id="mode">读取中</span>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div id="chart" class="chart" aria-label="历史指标"></div>
+          <div class="analysis"><strong>基础解读</strong><p id="analysis">正在读取结果…</p></div>
+          <p class="hint" id="evidence"></p>
+        </article>
+        <article class="panel compact">
+          <div class="panel-head"><div><h2>巡检结果</h2><p id="alerts-meta">历史回放中的规则触发记录</p></div></div>
+          <div id="alerts"></div>
+        </article>
+        <div class="source-options" id="connection">
+          <button class="link-button" id="snapshot">查看公开历史数据</button>
+          <button class="link-button" id="demo">查看模拟回放</button>
+        </div>
+      </section>
+      <aside class="panel assistant" aria-label="助手">
+        <div class="panel-head"><div><h2>巡检助手</h2><p>问业务口径，或用一句话修改监控</p></div><button class="button secondary" type="button" id="new-conversation">新对话</button></div>
+        <div class="tabs" aria-label="助手模式">
+          <button data-tab="ask" class="active" aria-pressed="true">业务问答</button>
+          <button data-tab="config" aria-pressed="false">监控配置</button>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <form id="chat" class="composer">
+          <label class="sr-only" for="message">输入问题或巡检需求</label>
+          <textarea id="message" rows="2" required placeholder="例如：AUC 下降 5 bp 要提醒吗？"></textarea>
+          <button type="submit" class="button primary" id="send">发送 <span aria-hidden="true">↑</span></button>
+        </form>
+        <div id="draft-card" class="draft-card" hidden>
+          <p id="draft-info"></p>
+          <button class="button primary" id="confirm">确认并保存</button>
+        </div>
+      </aside>
+    </div>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <div class="panel-head">
+        <div><h2 id="settings-title">连接设置</h2><p>密码框输入的密钥仅保留在当前页面。</p></div>
+        <form method="dialog"><button class="button secondary">关闭</button></form>
+      </div>
+      <section class="setting-group" aria-labelledby="dune-heading">
+        <h3 id="dune-heading">Dune <span id="connection-state" class="hint"></span></h3>
+          <p class="hint">输入有权读取的查询 ID。结果须包含周起始日期和每周一条美元金额。</p>
+          <form id="connection-form">
+            <label for="query-id">Dune 查询 ID</label>
+            <input type="number" min="1" step="1" required id="query-id" placeholder="输入查询 URL 中的数字">
+            <label for="dune-key">Dune Read API Key</label>
+            <div class="inline"><input type="password" id="dune-key" autocomplete="off" placeholder="仅用于当前页面，可使用环境变量"><button class="button primary">读取查询结果</button></div>
+            <div id="connection-result" class="hint" role="status"></div>
+          </form>
+      </section>
+      <section class="setting-group" aria-labelledby="llm-heading">
+        <h3 id="llm-heading">LLM</h3>
+        <p class="hint">用于 Dune 的自然语言配置。风险业务问答继续读取本地背景文件。</p>
+        <form id="llm-form">
+          <label for="llm-model">模型 ID</label>
+          <input id="llm-model" placeholder="填服务商提供的模型 ID" required>
+          <label for="llm-key">LLM API Key</label>
+          <div class="inline"><input type="password" id="llm-key" autocomplete="off" placeholder="填模型服务商的 API Key"><button class="button primary">应用到此页</button></div>
+          <div id="llm-result" class="hint" role="status"></div>
+        </form>
+      </section>
+    </dialog>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

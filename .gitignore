@@ -1,0 +1,6 @@
+__pycache__/
+.env
+*.state.json
+*.draft.json
+
+.monitor/
